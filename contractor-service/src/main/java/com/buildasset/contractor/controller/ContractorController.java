@@ -1,3 +1,4 @@
+
 package com.buildasset.contractor.controller;
 
 import java.util.List;
@@ -18,7 +19,8 @@ public class ContractorController {
     }
 
     @PostMapping
-    public Contractor createContractor(@RequestBody Contractor contractor) {
+    public Contractor createContractor(
+            @RequestBody Contractor contractor) {
         return service.createContractor(contractor);
     }
 
@@ -28,7 +30,8 @@ public class ContractorController {
     }
 
     @GetMapping("/{id}")
-    public Contractor getContractorById(@PathVariable("id") Long id) {
+    public Contractor getContractorById(
+            @PathVariable("id") Long id) {
         return service.getContractorById(id);
     }
 
@@ -36,15 +39,13 @@ public class ContractorController {
     public Contractor updateContractor(
             @PathVariable("id") Long id,
             @RequestBody Contractor contractor) {
-
         return service.updateContractor(id, contractor);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteContractor(@PathVariable Long id) {
-
+    public String deleteContractor(
+            @PathVariable("id") Long id) {
         service.deleteContractor(id);
-
         return "Contractor deleted successfully";
     }
 }

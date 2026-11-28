@@ -1,12 +1,15 @@
+
 package com.buildasset.gateway.filter;
 
 import com.buildasset.gateway.service.JwtService;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -30,8 +33,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        // Allow requests without a token to continue.
-        // Spring Security will decide whether authentication is required.
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -42,31 +43,41 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             if (!jwtService.isTokenValid(token)) {
                 SecurityContextHolder.clearContext();
-                response.sendError(
-                        HttpServletResponse.SC_UNAUTHORIZED,
-                        "Invalid or expired JWT token"
-                );
+                response.sendError(401, "Invalid or expired JWT token");
                 return;
             }
 
+            String username = jwtService.extractUsername(token);
+            String role = jwtService.extractRole(token);
+
+            if (role == null || role.isBlank()) {
+                SecurityContextHolder.clearContext();
+                response.sendError(403, "User role missing");
+                return;
+            }
+
+            String authority = role.startsWith("ROLE_")
+                    ? role
+                    : "ROLE_" + role;
+
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(
-                            "JWT_USER",
+                            username,
                             null,
-                            Collections.emptyList()
+                            Collections.singletonList(
+                                    new SimpleGrantedAuthority(authority)
+                            )
                     );
 
             SecurityContextHolder.getContext()
                     .setAuthentication(authentication);
 
-            filterChain.doFilter(request, response);
-
         } catch (Exception e) {
             SecurityContextHolder.clearContext();
-            response.sendError(
-                    HttpServletResponse.SC_UNAUTHORIZED,
-                    "Invalid or expired JWT token"
-            );
+            response.sendError(401, "Invalid or expired JWT token");
+            return;
         }
+
+        filterChain.doFilter(request, response);
     }
 }
