@@ -28,13 +28,13 @@ public class ContractorController {
     }
 
     @GetMapping("/{id}")
-    public Contractor getContractorById(@PathVariable Long id) {
+    public Contractor getContractorById(@PathVariable("id") Long id) {
         return service.getContractorById(id);
     }
 
     @PutMapping("/{id}")
     public Contractor updateContractor(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody Contractor contractor) {
 
         return service.updateContractor(id, contractor);

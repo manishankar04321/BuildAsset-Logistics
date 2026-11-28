@@ -32,14 +32,14 @@ public class EquipmentController {
 
     @GetMapping("/{id}")
     public Equipment getEquipmentById(
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
 
         return service.getEquipmentById(id);
     }
 
     @PutMapping("/{id}")
     public Equipment updateEquipment(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody Equipment equipment) {
 
         return service.updateEquipment(id, equipment);
@@ -47,7 +47,7 @@ public class EquipmentController {
 
     @DeleteMapping("/{id}")
     public String deleteEquipment(
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
 
         service.deleteEquipment(id);
 

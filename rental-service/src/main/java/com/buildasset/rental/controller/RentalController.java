@@ -28,20 +28,20 @@ public class RentalController {
     }
 
     @GetMapping("/{id}")
-    public Rental getRentalById(@PathVariable Long id) {
+    public Rental getRentalById(@PathVariable("id") Long id) {
         return service.getRentalById(id);
     }
 
     @PutMapping("/{id}")
     public Rental updateRental(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody Rental rental) {
 
         return service.updateRental(id, rental);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteRental(@PathVariable Long id) {
+    public String deleteRental(@PathVariable("id") Long id) {
 
         service.deleteRental(id);
 

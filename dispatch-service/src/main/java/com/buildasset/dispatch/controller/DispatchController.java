@@ -31,22 +31,22 @@ public class DispatchController {
 
     @GetMapping("/{id}")
     public Dispatch getDispatchById(
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
 
         return service.getDispatchById(id);
     }
 
     @PutMapping("/{id}/status")
     public Dispatch updateStatus(
-            @PathVariable Long id,
-            @RequestParam String status) {
+            @PathVariable("id") Long id,
+            @RequestParam("status") String status) {
 
         return service.updateStatus(id, status);
     }
 
     @DeleteMapping("/{id}")
     public String deleteDispatch(
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
 
         service.deleteDispatch(id);
 
