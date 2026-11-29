@@ -192,4 +192,4 @@ By adopting microservices architecture, the application improves modularity, ser
 
 ---
 
-**Built with Java, Spring Boot, Spring Cloud, MySQL, and AWS.**
+**Built with Java, Spring Boot, Spring Cloud, MySQL, Docker and AWS.**
