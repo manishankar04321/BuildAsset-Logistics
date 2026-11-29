@@ -1,0 +1,139 @@
+services:
+  eureka-server:
+    build: ./eureka-server
+    image: buildasset/eureka-server:1.0
+    container_name: buildasset-eureka
+    ports:
+      - "8761:8761"
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  auth-service:
+    build: ./auth-service
+    image: buildasset/auth-service:1.0
+    container_name: buildasset-auth
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/auth_db
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  contractor-service:
+    build: ./contractor-service
+    image: buildasset/contractor-service:1.0
+    container_name: buildasset-contractor
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/contractor_db
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  equipment-service:
+    build: ./equipment-service
+    image: buildasset/equipment-service:1.0
+    container_name: buildasset-equipment
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/equipment_db
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  rental-service:
+    build: ./rental-service
+    image: buildasset/rental-service:1.0
+    container_name: buildasset-rental
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/rental_db
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  dispatch-service:
+    build: ./dispatch-service
+    image: buildasset/dispatch-service:1.0
+    container_name: buildasset-dispatch
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/dispatch_db
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  payment-service:
+    build: ./payment-service
+    image: buildasset/payment-service:1.0
+    container_name: buildasset-payment
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/payment_db
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./api-gateway
+    image: buildasset/api-gateway:1.0
+    container_name: buildasset-gateway
+    ports:
+      - "8090:8090"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - buildasset-net
+    restart: unless-stopped
+
+networks:
+  buildasset-net:
+    driver: bridge

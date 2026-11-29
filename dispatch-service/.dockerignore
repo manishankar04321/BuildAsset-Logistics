@@ -1,0 +1,11 @@
+.git
+.gradle
+.settings
+.metadata
+.metadata_old
+bin
+build
+target
+.classpath
+.project
+*.log
